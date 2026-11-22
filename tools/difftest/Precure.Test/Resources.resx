@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">text/microsoft-resx</resheader>
+  <resheader name="version">2.0</resheader>
+  <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</resheader>
+  <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</resheader>
+  <!--
+    差分テスト専用の最小リソース。
+    本家 ChiriNulluo.Mahjong.Precure/My Project/Resources.resx には牌アイコンの
+    Bitmap(BinaryFormatterでシリアライズ済み)が含まれており、.NET 8 のリソースビルドで
+    扱えない。PrecureHandChecker.GetYakuInfo が参照する My.Resources.LabelNoYakus の
+    文字列1件だけを複製する。
+  -->
+  <data name="LabelNoYakus" xml:space="preserve">
+    <value>役なし</value>
+  </data>
+</root>
