@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>ChiriNulluo.Mahjong.Core</RootNamespace>
+    <AssemblyName>ChiriNulluo.Mahjong.Core.Test</AssemblyName>
+    <Nullable>Disable</Nullable>
+  </PropertyGroup>
+
+  <!--
+    VB版 ChiriNulluo.Mahjong.Core の実ソースを net8.0 でコンパイルするための差分テスト専用プロジェクト。
+    本家 ChiriNulluo.Mahjong.Core.vbproj の .vb ファイルをそのまま参照（リンク）する。ファイルのコピーはしない。
+    PrecureHandChecker.IsCompleted / GetYakuInfo が依存する Tiles と Yaku のみを対象とする。
+  -->
+  <ItemGroup>
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Core\Tiles\DiscardPile.vb" Link="Tiles\DiscardPile.vb" />
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Core\Tiles\FullHandPile.vb" Link="Tiles\FullHandPile.vb" />
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Core\Tiles\Hand.vb" Link="Tiles\Hand.vb" />
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Core\Tiles\HandState.vb" Link="Tiles\HandState.vb" />
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Core\Tiles\HiddenTiles.vb" Link="Tiles\HiddenTiles.vb" />
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Core\Tiles\Pile.vb" Link="Tiles\Pile.vb" />
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Core\Tiles\RevealedTiles.vb" Link="Tiles\RevealedTiles.vb" />
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Core\Tiles\Tile.vb" Link="Tiles\Tile.vb" />
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Core\Tiles\TileSet.vb" Link="Tiles\TileSet.vb" />
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Core\Tiles\TilesExtension.vb" Link="Tiles\TilesExtension.vb" />
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Core\Tiles\WallPile.vb" Link="Tiles\WallPile.vb" />
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Core\Yaku\Yaku.vb" Link="Yaku\Yaku.vb" />
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Core\Yaku\YakuType.vb" Link="Yaku\YakuType.vb" />
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Core\PropertyComparer.vb" Link="PropertyComparer.vb" />
+  </ItemGroup>
+
+</Project>

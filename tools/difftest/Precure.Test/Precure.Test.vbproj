@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>ChiriNulluo.Mahjong.Precure</RootNamespace>
+    <AssemblyName>ChiriNulluo.Mahjong.Precure.Test</AssemblyName>
+    <Nullable>Disable</Nullable>
+    <!-- MyType=Windows/Consoleの自動生成コードはMicrosoft.VisualBasic.Forms(Windows専用)が無いと
+         .NET 8 + macOSでは解決できないため、My生成を行わない(MyApplicationShim.vbで必要分だけ手書き代替) -->
+    <MyType>Empty</MyType>
+    <!-- Resources.resxはLogicalNameを明示指定する必要があるため、既定のEmbeddedResource自動検出のみ無効化する -->
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+  </PropertyGroup>
+
+  <!--
+    VB版 ChiriNulluo.Mahjong.Precure の実ソースを net8.0 でコンパイルするための差分テスト専用プロジェクト。
+    本家 ChiriNulluo.Mahjong.Precure.vbproj の .vb ファイルをそのまま参照（リンク）する。
+    下記2点のみ本家と異なる:
+      1. Tiles/PrecureCharacterSet.vb は同フォルダのローカル版(Bitmap読み込み省略)を使う（別名のため自動では衝突しない）。
+      2. My Project/Resources.resx はローカルの最小版(LabelNoYakus の文字列のみ)を使う。
+         Resources.Designer.vb は本家のまま（文字列プロパティ1つだけなので差分不要）。
+    COM思考(PrecureCOMPlayerAlgorithm等)やNLogに依存するファイルはIsCompleted/GetYakuInfoの判定に不要なため含めない。
+  -->
+  <ItemGroup>
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Precure\Constants\Constants.vb" Link="Constants\Constants.vb" />
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Precure\DataAccess\PrecureXMLAccess.vb" Link="DataAccess\PrecureXMLAccess.vb" />
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Precure\HandChecker\PrecureHandChecker.vb" Link="HandChecker\PrecureHandChecker.vb" />
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Precure\Tiles\PrecureCharacterTile.vb" Link="Tiles\PrecureCharacterTile.vb" />
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Precure\Suits\PrecureSuit.vb" Link="Suits\PrecureSuit.vb" />
+    <Compile Include="..\..\..\ChiriNulluo.Mahjong.Precure\My Project\Resources.Designer.vb" Link="My Project\Resources.Designer.vb" />
+    <!-- PrecureCharacterSet.vb はこのプロジェクト直下の実ファイル。SDKの既定ディレクトリglobで自動的にCompile対象になるため、ここでは明示しない(明示すると重複エラーになる) -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources.resx">
+      <LogicalName>ChiriNulluo.Mahjong.Precure.Resources.resources</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- IsCompleted/GetYakuInfo で使われるXML定義を本家からそのままコピーして出力先に配置する -->
+    <None Include="..\..\..\ChiriNulluo.Mahjong.Precure\CureJongConfig.xml" Link="CureJongConfig.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- PrecureCharacterTile.vb の型宣言(Bitmap)解決のためにコンパイル時のみ必要。IsCompleted/GetYakuInfoは画像プロパティを呼ばないため実行時には使われない。 -->
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 本家 ChiriNulluo.Mahjong.Precure.vbproj のプロジェクト全体Importsと同じ。
+         PrecureHandChecker.vb は Imports System.Data を自前で書いておらず、
+         プロジェクト全体の暗黙importに依存しているため、こちらでも同様に設定する -->
+    <Import Include="System.Data" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core.Test\Core.Test.vbproj" />
+  </ItemGroup>
+
+</Project>

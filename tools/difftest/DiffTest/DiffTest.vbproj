@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>ChiriNulluo.Mahjong.DiffTest</RootNamespace>
+    <Nullable>Disable</Nullable>
+    <!-- Precure.Testと同様の理由でMy自動生成を無効化(このプロジェクトはMy.*を直接使わない) -->
+    <MyType>Empty</MyType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Precure.Test\Precure.Test.vbproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\..\ChiriNulluo.Mahjong.Precure\CureJongConfig.xml" Link="CureJongConfig.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
